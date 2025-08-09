@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OA工作室 - 资源下载中心</title>
+    <style>
+        :root {
+            --primary-color: #6c5ce7;
+            --secondary-color: #a29bfe;
+            --text-color: #f5f6fa;
+            --bg-color: #2d3436;
+            --card-bg: rgba(45, 52, 54, 0.7);
+            --hover-color: #00cec9;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        :root[data-theme="light"] {
+            --primary-color: #0984e3;
+            --secondary-color: #74b9ff;
+            --text-color: #2d3436;
+            --bg-color: #f5f6fa;
+            --card-bg: rgba(245, 246, 250, 0.7);
+            --hover-color: #00cec9;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            background-image: url('https://source.unsplash.com/random/1920x1080/?movie,cinema');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: var(--border);
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--text-color);
+            margin-left: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu li a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu li a i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .content-area {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            min-height: 500px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .page-title i {
+            margin-right: 10px;
+        }
+
+        .search-box {
+            display: flex;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 0 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: var(--hover-color);
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .download-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: var(--border);
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 8px 0;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .download-btn:hover {
+            background-color: var(--hover-color);
+        }
+
+        .settings-form {
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: var(--border);
+            border-radius: 5px;
+            color: var(--text-color);
+        }
+
+        .theme-switch {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch label {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--hover-color);
+        }
+
+        .about-content {
+            line-height: 1.6;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: var(--border);
+            font-size: 14px;
+            color: var(--secondary-color);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <span>OA工作室</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> 首页</a></li>
+                    <li><a href="#" data-page="movies"><i class="fas fa-video"></i> 电影</a></li>
+                    <li><a href="#" data-page="settings"><i class="fas fa-cog"></i> 设置</a></li>
+                    <li><a href="#" data-page="about"><i class="fas fa-info-circle"></i> 关于我们</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" data-page="home"><i class="fas fa-home"></i> 主界面</a></li>
+                    <li><a href="#" data-page="new"><i class="fas fa-star"></i> 最新资源</a></li>
+                    <li><a href="#" data-page="popular"><i class="fas fa-fire"></i> 热门下载</a></li>
+                    <li><a href="#" data-page="movies"><i class="fas fa-film"></i> 电影</a></li>
+                    <li><a href="#" data-page="tv"><i class="fas fa-tv"></i> 电视剧</a></li>
+                    <li><a href="#" data-page="music"><i class="fas fa-music"></i> 音乐</a></li>
+                    <li><a href="#" data-page="games"><i class="fas fa-gamepad"></i> 游戏</a></li>
+                    <li><a href="#" data-page="software"><i class="fas fa-laptop-code"></i> 软件</a></li>
+                </ul>
+            </div>
+
+            <div class="content-area" id="content-area">
+                <!-- 默认显示主页内容 -->
+                <div class="page-title">
+                    <i class="fas fa-home"></i>
+                    <h2>欢迎来到OA工作室</h2>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索资源...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="download-grid">
+                    <!-- 示例下载卡片 -->
+                    <div class="download-card">
+                        <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie1');"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">电影名称示例1</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span>1.2GB</span>
+                            </div>
+                            <a href="#" class="download-btn" data-modal="download-modal">下载</a>
+                        </div>
+                    </div>
+                    <div class="download-card">
+                        <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie2');"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">电影名称示例2</h3>
+                            <div class="card-meta">
+                                <span>2023</span>
+                                <span>1.5GB</span>
+                            </div>
+                            <a href="#" class="download-btn" data-modal="download-modal">下载</a>
+                        </div>
+                    </div>
+                    <div class="download-card">
+                        <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie3');"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">电影名称示例3</h3>
+                            <div class="card-meta">
+                                <span>2022</span>
+                                <span>1.8GB</span>
+                            </div>
+                            <a href="#" class="download-btn" data-modal="download-modal">下载</a>
+                        </div>
+                    </div>
+                    <div class="download-card">
+                        <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie4');"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">电影名称示例4</h3>
+                            <div class="card-meta">
+                                <span>2022</span>
+                                <span>2.1GB</span>
+                            </div>
+                            <a href="#" class="download-btn" data-modal="download-modal">下载</a>
+                        </div>
+                    </div>
+                    <div class="download-card">
+                        <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie5');"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">电影名称示例5</h3>
+                            <div class="card-meta">
+                                <span>2021</span>
+                                <span>1.7GB</span>
+                            </div>
+                            <a href="#" class="download-btn" data-modal="download-modal">下载</a>
+                        </div>
+                    </div>
+                    <div class="download-card">
+                        <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie6');"></div>
+                        <div class="card-content">
+                            <h3 class="card-title">电影名称示例6</h3>
+                            <div class="card-meta">
+                                <span>2021</span>
+                                <span>2.3GB</span>
+                            </div>
+                            <a href="#" class="download-btn" data-modal="download-modal">下载</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2023 OA工作室. 保留所有权利.</p>
+        </footer>
+    </div>
+
+    <!-- 模态框 - 下载 -->
+    <div class="modal" id="download-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="page-title">
+                <i class="fas fa-download"></i>
+                <h2>下载资源</h2>
+            </div>
+            <div class="download-options">
+                <p>请选择下载方式：</p>
+                <div class="download-btns">
+                    <a href="#" class="btn" style="margin-right: 10px;"><i class="fas fa-cloud-download-alt"></i> 普通下载</a>
+                    <a href="#" class="btn"><i class="fas fa-bolt"></i> 高速下载</a>
+                </div>
+                <div class="download-info" style="margin-top: 20px;">
+                    <p><strong>文件名称：</strong> <span id="modal-filename">电影名称示例1.mp4</span></p>
+                    <p><strong>文件大小：</strong> <span id="modal-filesize">1.2GB</span></p>
+                    <p><strong>下载须知：</strong> 请确保您有足够的存储空间，下载过程中请勿关闭页面。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 - 电影详情 -->
+    <div class="modal" id="movie-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="page-title">
+                <i class="fas fa-film"></i>
+                <h2>电影详情</h2>
+            </div>
+            <div class="movie-details">
+                <div style="display: flex; margin-bottom: 20px;">
+                    <div style="flex: 0 0 200px; margin-right: 20px;">
+                        <img src="https://source.unsplash.com/random/300x450/?movie" alt="电影海报" style="width: 100%; border-radius: 5px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <h3 style="font-size: 24px; margin-bottom: 10px;">电影名称</h3>
+                        <p style="margin-bottom: 10px;"><strong>年份：</strong>2023</p>
+                        <p style="margin-bottom: 10px;"><strong>类型：</strong>动作 / 冒险 / 科幻</p>
+                        <p style="margin-bottom: 10px;"><strong>导演：</strong>导演姓名</p>
+                        <p style="margin-bottom: 10px;"><strong>主演：</strong>演员1, 演员2, 演员3</p>
+                        <p style="margin-bottom: 10px;"><strong>评分：</strong>8.5/10</p>
+                        <p style="margin-bottom: 10px;"><strong>文件大小：</strong>1.2GB</p>
+                    </div>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px;">剧情简介</h4>
+                    <p>这里是电影的剧情简介内容。这里是电影的剧情简介内容。这里是电影的剧情简介内容。这里是电影的剧情简介内容。这里是电影的剧情简介内容。这里是电影的剧情简介内容。这里是电影的剧情简介内容。这里是电影的剧情简介内容。</p>
+                </div>
+                <div class="download-btns">
+                    <a href="#" class="btn" style="margin-right: 10px;"><i class="fas fa-cloud-download-alt"></i> 下载电影</a>
+                    <a href="#" class="btn"><i class="fas fa-play"></i> 在线播放</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 主题切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeSwitch = document.createElement('div');
+            themeSwitch.className = 'theme-switch';
+            themeSwitch.innerHTML = `
+                <label>浅色主题</label>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <label>深色主题</label>
+            `;
+            
+            // 添加到设置页面
+            document.querySelector('[data-page="settings"]').addEventListener('click', function() {
+                setTimeout(() => {
+                    const formGroup = document.createElement('div');
+                    formGroup.className = 'form-group';
+                    formGroup.innerHTML = '<label>主题设置</label>';
+                    formGroup.appendChild(themeSwitch);
+                    
+                    const settingsForm = document.querySelector('.settings-form');
+                    if (settingsForm) {
+                        settingsForm.insertBefore(formGroup, settingsForm.firstChild);
+                    }
+                }, 100);
+            });
+
+            // 主题切换逻辑
+            const themeToggle = document.getElementById('theme-toggle');
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                if (themeToggle) themeToggle.checked = true;
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener('change', function() {
+                    if (this.checked) {
+                        document.documentElement.setAttribute('data-theme', 'light');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+            }
+
+            // 页面切换功能
+            const navLinks = document.querySelectorAll('[data-page]');
+            const contentArea = document.getElementById('content-area');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    loadPage(page);
+                    
+                    // 更新活动状态
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            function loadPage(page) {
+                let content = '';
+                let title = '';
+                let icon = '';
+                
+                switch(page) {
+                    case 'home':
+                        title = '欢迎来到OA工作室';
+                        icon = 'fa-home';
+                        content = `
+                            <div class="search-box">
+                                <input type="text" placeholder="搜索资源...">
+                                <button><i class="fas fa-search"></i></button>
+                            </div>
+                            <div class="download-grid">
+                                <div class="download-card">
+                                    <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie1');"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">电影名称示例1</h3>
+                                        <div class="card-meta">
+                                            <span>2023</span>
+                                            <span>1.2GB</span>
+                                        </div>
+                                        <a href="#" class="download-btn" data-modal="download-modal">下载</a>
+                                    </div>
+                                </div>
+                                <!-- 更多卡片... -->
+                            </div>
+                        `;
+                        break;
+                    case 'movies':
+                        title = '电影资源';
+                        icon = 'fa-film';
+                        content = `
+                            <div class="search-box">
+                                <input type="text" placeholder="搜索电影...">
+                                <button><i class="fas fa-search"></i></button>
+                            </div>
+                            <div class="download-grid">
+                                <div class="download-card" data-movie="1">
+                                    <div class="card-image" style="background-image: url('https://source.unsplash.com/random/300x200/?movie7');"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">动作电影合集</h3>
+                                        <div class="card-meta">
+                                            <span>2023</span>
+                                            <span>4.5GB</span>
+                                        </div>
+                                        <a href="#" class="download-btn" data-modal="movie-modal">详情</a>
+                                    </div>
+                                </div>
+                                <!-- 更多电影卡片... -->
+                            </div>
+                        `;
+                        break;
+                    case 'settings':
+                        title = '设置';
+                        icon = 'fa-cog';
+                        content = `
+                            <div class="settings-form">
+                                <div class="form-group">
+                                    <label>下载路径</label>
+                                    <input type="text" class="form-control" placeholder="输入下载保存路径">
+                                </div>
+                                <div class="form-group">
+                                    <label>同时下载任务数</label>
+                                    <select class="form-control">
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option selected>3</option>
+                                        <option>4</option>
+                                        <option>5</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>下载速度限制</label>
+                                    <select class="form-control">
+                                        <option selected>无限制</option>
+                                        <option>100KB/s</option>
+                                        <option>500KB/s</option>
+                                        <option>1MB/s</option>
+                                        <option>2MB/s</option>
+                                    </select>
+                                </div>
+                                <button class="btn">保存设置</button>
+                            </div>
+                        `;
+                        break;
+                    case 'about':
+                        title = '关于我们';
+                        icon = 'fa-info-circle';
+                        content = `
+                            <div class="about-content">
+                                <p>OA工作室成立于2025年，热爱公交，飞行，拉力，电路等。还有B-E-Y-O-N-D</p>
+                                <p>我们的团队由一群热爱技术的年轻人组成，专注于资源整理、分类和优化，为用户带来更好的下载体验。</p>
+                                <p><strong>联系方式：</strong></p>
+                                <p>邮箱：sjckdmgmhkc@163.com</p>
+                                <p>QQ：385933864</p>
+                                <p>快手：3120121084</p>
+                                <p>blibli：1800464093</p>
+                                <p>小红书：1070435413</p>
+                            </div>
+                        `;
+                        break;
+                    default:
+                        title = '页面未找到';
+                        icon = 'fa-exclamation-triangle';
+                        content = '<p>抱歉，您请求的页面不存在。</p>';
+                }
+                
+                contentArea.innerHTML = `
+                    <div class="page-title">
+                        <i class="fas ${icon}"></i>
+                        <h2>${title}</h2>
+                    </div>
+                    ${content}
+                `;
+                
+                // 重新绑定模态框事件
+                bindModalEvents();
+            }
+
+            // 模态框功能
+            function bindModalEvents() {
+                const modalButtons = document.querySelectorAll('[data-modal]');
+                const modals = document.querySelectorAll('.modal');
+                const closeButtons = document.querySelectorAll('.close-modal');
+                
+                modalButtons.forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const modalId = this.getAttribute('data-modal');
+                        document.getElementById(modalId).style.display = 'flex';
+                    });
+                });
+                
+                closeButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        this.closest('.modal').style.display = 'none';
+                    });
+                });
+                
+                window.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('modal')) {
+                        e.target.style.display = 'none';
+                    }
+                });
+            }
+            
+            // 初始绑定
+            bindModalEvents();
+        });
+    </script>
+</body>
+</html>
